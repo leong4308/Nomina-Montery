@@ -1,0 +1,80 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Estado {
+  id       Int       @id @default(autoincrement())
+  nombre   String
+  clave    String?   @unique // Clave del estado (ej. NL, CDMX) segun PDF
+  ciudades Ciudad[]
+}
+
+model Ciudad {
+  id         Int        @id @default(autoincrement())
+  nombre     String
+  estadoId   Int
+  estado     Estado     @relation(fields: [estadoId], references: [id])
+  sucursales Sucursal[]
+}
+
+model Sucursal {
+  id            Int            @id @default(autoincrement())
+  nombre        String
+  direccion     String
+  ciudadId      Int
+  ciudad        Ciudad         @relation(fields: [ciudadId], references: [id])
+  departamentos Departamento[]
+}
+
+model Departamento {
+  id         Int        @id @default(autoincrement())
+  nombre     String
+  sucursalId Int
+  sucursal   Sucursal   @relation(fields: [sucursalId], references: [id])
+  empleados  Empleado[]
+}
+
+model Puesto {
+  id          Int        @id @default(autoincrement())
+  nombre      String
+  salarioBase Decimal    @db.Decimal(10, 2)
+  empleados   Empleado[]
+}
+
+model Empleado {
+  id             Int          @id @default(autoincrement())
+  nombre         String
+  apellidos      String
+  rfc            String?      @unique
+  curp           String?      @unique
+  nss            String?      @unique
+  fechaIngreso   DateTime     @default(now())
+  activo         Boolean      @default(true)
+  tipoContrato   String?      // Nuevo campo segun PDF
+  salario        Decimal?     @db.Decimal(10, 2) // Sueldo individual segun PDF
+  
+  departamentoId Int
+  departamento   Departamento @relation(fields: [departamentoId], references: [id])
+  
+  puestoId       Int
+  puesto         Puesto       @relation(fields: [puestoId], references: [id])
+  
+  nominas        Nomina[]
+}
+
+model Nomina {
+  id              Int      @id @default(autoincrement())
+  fechaProcesado  DateTime @default(now())
+  periodo         String   
+  empleadoId      Int
+  empleado        Empleado @relation(fields: [empleadoId], references: [id])
+  salarioBase     Decimal  @db.Decimal(10, 2)
+  percepciones    Decimal  @db.Decimal(10, 2)
+  deducciones     Decimal  @db.Decimal(10, 2)
+  isr             Decimal  @db.Decimal(10, 2) @default(0) // Nuevo campo segun PDF
+  totalNeto       Decimal  @db.Decimal(10, 2)
+}
