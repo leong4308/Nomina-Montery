@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db";
 import Link from "next/link";
 import { Building2, MapPin, Users } from "lucide-react";
 import DeleteEstructuraBtn from "@/components/DeleteEstructuraBtn";
+import ClientIcon from "@/components/ClientIcon";
 
 export default async function DepartamentosPage() {
   const departamentos = await prisma.departamento.findMany({
@@ -32,20 +33,20 @@ export default async function DepartamentosPage() {
               
               <div className="flex justify-between items-start mb-4">
                 <div className="p-3 bg-blue-500/10 rounded-xl text-blue-400 group-hover:bg-blue-500 group-hover:text-white transition-all">
-                  <Building2 size={24} />
+                  <ClientIcon><Building2 size={24} /></ClientIcon>
                 </div>
                 <span className="text-xs font-mono text-slate-500 mr-8">ID: #{depto.id}</span>
               </div>
 
               <h2 className="text-xl font-bold text-white mb-1 group-hover:text-blue-400 transition-colors">{depto.nombre}</h2>
               <div className="flex items-center gap-2 text-slate-400 text-sm mb-4">
-                <MapPin size={14} />
+                <ClientIcon><MapPin size={14} /></ClientIcon>
                 <span>Sucursal: {depto.sucursal.nombre}</span>
               </div>
 
               <div className="pt-4 border-t border-slate-700/50 flex items-center justify-between">
                 <div className="flex items-center gap-2 text-emerald-400">
-                  <Users size={16} />
+                  <ClientIcon><Users size={16} /></ClientIcon>
                   <span className="text-sm font-medium">{depto._count.empleados} Empleados</span>
                 </div>
                 <span className="text-blue-400 text-xs font-semibold group-hover:underline">

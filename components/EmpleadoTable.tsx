@@ -58,6 +58,7 @@ export default function EmpleadoTable({ initialEmpleados, departamentos }: Props
           <p className="text-slate-400 mt-1">Busca y filtra el personal de nómina.</p>
         </div>
         <Link
+          suppressHydrationWarning
           href="/empleados/nuevo"
           className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-2.5 rounded-lg shadow-lg shadow-blue-500/20 transition-all font-medium flex items-center gap-2 whitespace-nowrap"
         >
@@ -66,7 +67,7 @@ export default function EmpleadoTable({ initialEmpleados, departamentos }: Props
       </div>
 
       <div className="bg-slate-800/50 p-4 rounded-xl border border-slate-700 flex flex-col md:flex-row gap-4">
-        <div className="flex-1 relative">
+        <div suppressHydrationWarning className="flex-1 relative">
           <Search className="absolute left-3 top-2.5 text-slate-400" size={18} />
           <input
             type="text"
@@ -130,6 +131,7 @@ export default function EmpleadoTable({ initialEmpleados, departamentos }: Props
                     </td>
                     <td className="px-6 py-4 text-right space-x-2">
                       <Link 
+                        suppressHydrationWarning
                         href={`/empleados/${emp.id}`} 
                         className="p-2 text-slate-400 hover:bg-slate-500/10 rounded-lg transition-colors inline-block"
                         title="Ver Detalle"
@@ -137,6 +139,7 @@ export default function EmpleadoTable({ initialEmpleados, departamentos }: Props
                         <Eye size={16} />
                       </Link>
                       <Link 
+                        suppressHydrationWarning
                         href={`/empleados/${emp.id}/editar`} 
                         className="p-2 text-blue-400 hover:bg-blue-500/10 rounded-lg transition-colors inline-block"
                         title="Editar"
@@ -144,6 +147,7 @@ export default function EmpleadoTable({ initialEmpleados, departamentos }: Props
                         <Edit size={16} />
                       </Link>
                       <button 
+                        suppressHydrationWarning
                         onClick={() => handleDelete(emp.id, `${emp.nombre} ${emp.apellidos}`)}
                         disabled={isDeleting === emp.id}
                         className="p-2 text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors disabled:opacity-50"

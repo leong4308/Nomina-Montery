@@ -27,6 +27,7 @@ export default function ProcesarNominaBtn() {
 
   return (
     <button 
+      suppressHydrationWarning
       onClick={handleProcesar}
       disabled={loading}
       className={`px-6 py-2.5 rounded-lg shadow-lg transition-all font-medium flex items-center gap-2 ${

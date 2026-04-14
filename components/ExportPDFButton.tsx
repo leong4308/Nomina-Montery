@@ -92,6 +92,7 @@ export default function ExportPDFButton({ data }: { data: ReporteData[] }) {
 
   return (
     <button
+      suppressHydrationWarning
       onClick={exportPDF}
       className="bg-indigo-600 hover:bg-indigo-500 text-white px-6 py-2.5 rounded-xl shadow-lg shadow-indigo-500/20 transition-all font-bold flex items-center gap-2 group"
     >

@@ -14,7 +14,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className="dark" suppressHydrationWarning>
-      <body className="bg-[#0f172a] text-slate-200 min-h-screen font-sans selection:bg-cyan-500/30">
+      <body suppressHydrationWarning className="bg-[#0f172a] text-slate-200 min-h-screen font-sans selection:bg-cyan-500/30">
         <div className="flex h-screen overflow-hidden">
           {/* Sidebar */}
           <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col transition-all">

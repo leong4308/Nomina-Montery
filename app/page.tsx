@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { prisma } from '../lib/db';
 import { Users, Building, Banknote, ShieldCheck } from 'lucide-react';
+import ClientIcon from '../components/ClientIcon';
 
 export default async function Home() {
   const employeeCount = await prisma.empleado.count();
@@ -62,7 +63,7 @@ function DashboardCard({ title, description, href, icon, color }: { title: strin
   return (
     <Link href={href} className={`group relative block overflow-hidden rounded-2xl bg-slate-800/50 p-8 border ${colors[color]} shadow-xl transition-all duration-500 hover:-translate-y-3`}>
       <div className="mb-6 text-white bg-slate-700/50 w-16 h-16 flex items-center justify-center rounded-2xl group-hover:scale-110 transition-transform duration-500">
-        {icon}
+        <ClientIcon>{icon}</ClientIcon>
       </div>
       <div className="relative z-10">
         <h3 className="text-2xl font-bold text-white mb-3 tracking-tight">{title}</h3>
