@@ -8,12 +8,21 @@ export async function crearSucursal(formData: FormData) {
     const nombre = formData.get("nombre") as string;
     const direccion = formData.get("direccion") as string;
     const ciudadId = parseInt(formData.get("ciudadId") as string);
+    const departamentoId = Number(formData.get("departamentoId"));
+    const cpRaw = formData.get("codigo_postal") as string;
+    const codigo_postal = cpRaw ? parseInt(cpRaw) : null;
+    
+    // Generar ID manual ya que la tabla no es autoincremental
+    const id = Math.floor(Math.random() * 100000);
 
     await prisma.sucursal.create({
       data: {
+        id,
         nombre,
         direccion,
-        ciudadId
+        ciudadId,
+        departamentoId,
+        codigo_postal
       }
     });
 

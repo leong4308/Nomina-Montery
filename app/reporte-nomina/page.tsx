@@ -13,32 +13,21 @@ export default async function ReporteNomina({
 }) {
   const { tab = 'generar' } = await searchParams;
 
-  const [empleadosData, departamentos, sucursales, nominasHistoricas] = await Promise.all([
+  const [empleadosData, departamentos, sucursales] = await Promise.all([
     prisma.empleado.findMany({
       include: {
         puesto: true,
         departamento: {
           include: {
-            sucursal: true
+            sucursales: true
           }
         }
       }
     }),
     prisma.departamento.findMany(),
-    prisma.sucursal.findMany(),
-    prisma.nomina.findMany({
-      include: {
-        empleado: {
-          include: {
-            departamento: {
-              include: { sucursal: true }
-            }
-          }
-        }
-      },
-      orderBy: { fechaProcesado: 'desc' }
-    })
+    prisma.sucursal.findMany()
   ]);
+  const nominasHistoricas: any[] = [];
 
   const nominasHistoricasSerializadas = nominasHistoricas.map(n => ({
     ...n,
@@ -52,7 +41,7 @@ export default async function ReporteNomina({
   const periodoActual = `Quincena ${new Date().getDate() <= 15 ? '1' : '2'} - ${new Date().toLocaleString('es-MX', { month: 'long', year: 'numeric' })}`;
 
   const reportes = empleadosData.map(emp => {
-    const salarioBase = emp.salario ? Number(emp.salario) : Number(emp.puesto.salarioBase);
+    const salarioBase = emp.salario ? Number(emp.salario) : Number(emp.puesto.salario_min || 0);
 
     // Cálculos de nómina reales (usando los mismos porcentajes de referencia)
     const percepciones = salarioBase * 0.10; // Bono del 10%
@@ -64,10 +53,12 @@ export default async function ReporteNomina({
     return {
       id: emp.id,
       nombre: emp.nombre,
-      apellidos: emp.apellidos,
+      apellidos: (emp.apaterno + ' ' + (emp.amaterno || '')),
       puestoNombre: emp.puesto.nombre,
       departamentoNombre: emp.departamento.nombre,
-      sucursalNombre: emp.departamento.sucursal.nombre,
+      // Asegurar que el ID del departamento sea numérico si se usa para algo
+      departamentoId: Number(emp.departamentoId),
+      sucursalNombre: emp.departamento.sucursales[0]?.nombre,
       periodo: periodoActual,
       salarioBase,
       percepciones,
@@ -118,7 +109,7 @@ export default async function ReporteNomina({
       {tab === 'generar' ? (
         <ReporteNominaTable
           data={reportes}
-          departamentos={departamentos.map(d => ({ id: d.id, nombre: d.nombre }))}
+          departamentos={departamentos.map(d => ({ id: Number(d.id), nombre: d.nombre }))}
           sucursales={sucursales.map(s => ({ id: s.id, nombre: s.nombre }))}
         />
       ) : (

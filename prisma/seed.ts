@@ -13,7 +13,7 @@ async function main() {
   console.log('Iniciando siembra (seeding)...')
 
   // Limpiar base de datos
-  await prisma.nomina.deleteMany()
+  await // prisma.nomina.deleteMany()
   await prisma.empleado.deleteMany()
   await prisma.puesto.deleteMany()
   await prisma.departamento.deleteMany()

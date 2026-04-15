@@ -6,75 +6,76 @@ datasource db {
   provider = "postgresql"
 }
 
-model Estado {
-  id       Int       @id @default(autoincrement())
-  nombre   String
-  clave    String?   @unique // Clave del estado (ej. NL, CDMX) segun PDF
-  ciudades Ciudad[]
-}
-
 model Ciudad {
-  id         Int        @id @default(autoincrement())
-  nombre     String
-  estadoId   Int
-  estado     Estado     @relation(fields: [estadoId], references: [id])
+  id        Int          @id @default(autoincrement()) @map("id_ciudad")
+  nombre    String       @map("nombre_ciudad") @db.VarChar(40)
+  estadoId  Int          @map("id_estado")
+  estado    Estado       @relation(fields: [estadoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   sucursales Sucursal[]
-}
-
-model Sucursal {
-  id            Int            @id @default(autoincrement())
-  nombre        String
-  direccion     String
-  ciudadId      Int
-  ciudad        Ciudad         @relation(fields: [ciudadId], references: [id])
-  departamentos Departamento[]
+  
+  @@map("ciudades")
 }
 
 model Departamento {
-  id         Int        @id @default(autoincrement())
-  nombre     String
-  sucursalId Int
-  sucursal   Sucursal   @relation(fields: [sucursalId], references: [id])
-  empleados  Empleado[]
-}
-
-model Puesto {
-  id          Int        @id @default(autoincrement())
-  nombre      String
-  salarioBase Decimal    @db.Decimal(10, 2)
+  id          Int    @id @map("id_departamento") @db.Int(6, 0)
+  nombre      String     @map("nombre_departamento") @db.VarChar(30)
+  sucursales  Sucursal[]
   empleados   Empleado[]
+
+  @@map("departamentos")
 }
 
 model Empleado {
-  id             Int          @id @default(autoincrement())
-  nombre         String
-  apellidos      String
-  rfc            String?      @unique
-  curp           String?      @unique
-  nss            String?      @unique
-  fechaIngreso   DateTime     @default(now())
-  activo         Boolean      @default(true)
-  tipoContrato   String?      // Nuevo campo segun PDF
-  salario        Decimal?     @db.Decimal(10, 2) // Sueldo individual segun PDF
+  id                 Int            @id @map("id_empleado")
+  nombre             String         @db.VarChar(60)
+  apaterno           String         @db.VarChar(60)
+  amaterno           String         @db.VarChar(60)
+  telefono           String?        @db.VarChar(20)
+  fechaIngreso       DateTime       @map("fecha_contratacion") @db.Date
+  puestoId           String         @map("id_puesto") @db.VarChar(10)
+  gerenteId          Int?           @map("id_gerente")
+  departamentoId     Int        @map("id_departamento") @db.Int(6, 0)
+  sucursalId         Int            @map("id_sucursal")
+  salario            Int
   
-  departamentoId Int
-  departamento   Departamento @relation(fields: [departamentoId], references: [id])
-  
-  puestoId       Int
-  puesto         Puesto       @relation(fields: [puestoId], references: [id])
-  
-  nominas        Nomina[]
+  departamento       Departamento   @relation(fields: [departamentoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  puesto             Puesto         @relation(fields: [puestoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  sucursal           Sucursal       @relation(fields: [sucursalId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  jefe               Empleado?      @relation("JefeSubordinados", fields: [gerenteId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  subordinados       Empleado[]     @relation("JefeSubordinados")
+
+  @@map("empleados")
 }
 
-model Nomina {
-  id              Int      @id @default(autoincrement())
-  fechaProcesado  DateTime @default(now())
-  periodo         String   
-  empleadoId      Int
-  empleado        Empleado @relation(fields: [empleadoId], references: [id])
-  salarioBase     Decimal  @db.Decimal(10, 2)
-  percepciones    Decimal  @db.Decimal(10, 2)
-  deducciones     Decimal  @db.Decimal(10, 2)
-  isr             Decimal  @db.Decimal(10, 2) @default(0) // Nuevo campo segun PDF
-  totalNeto       Decimal  @db.Decimal(10, 2)
+model Estado {
+  id        Int        @id @map("id_estado")
+  nombre    String     @map("nombre_estado") @db.VarChar(60)
+  ciudades  Ciudad[]
+
+  @@map("estados")
+}
+
+model Puesto {
+  id          String     @id @map("id_puesto") @db.VarChar(10)
+  nombre      String     @map("nombre_puesto") @db.VarChar(35)
+  salario_min Int?
+  salario_max Int?
+  empleados   Empleado[]
+
+  @@map("puestos")
+}
+
+model Sucursal {
+  id              Int           @id @map("id_sucursal")
+  nombre          String        @map("nombre_sucursal") @db.VarChar(150)
+  direccion       String        @db.VarChar(150)
+  codigo_postal   Int?
+  ciudadId        Int           @map("id_ciudad")
+  departamentoId  Int       @map("id_departamento") @db.Int(6, 0)
+  
+  ciudad          Ciudad        @relation(fields: [ciudadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  departamento    Departamento  @relation(fields: [departamentoId], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  empleados       Empleado[]
+
+  @@map("sucursales")
 }

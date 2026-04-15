@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model ciudades {
+  id_ciudad     Int          @id @default(autoincrement())
+  nombre_ciudad String       @db.VarChar(40)
+  id_estado     Int
+  estados       estados      @relation(fields: [id_estado], references: [id_estado], onDelete: NoAction, onUpdate: NoAction)
+  sucursales    sucursales[]
+}
+
+model departamentos {
+  id_departamento     Decimal      @id @db.Decimal(6, 0)
+  nombre_departamento String       @db.VarChar(30)
+  sucursales          sucursales[]
+  empleados           empleados[]
+}
+
+model empleados {
+  id_empleado        Int      @id
+  nombre             String   @db.VarChar(60)
+  apaterno           String   @db.VarChar(60)
+  amaterno           String   @db.VarChar(60)
+  telefono           String?  @db.VarChar(20)
+  fecha_contratacion DateTime @db.Date
+  id_puesto          String   @db.VarChar(10)
+  id_gerente         Int?
+  id_departamento    Decimal  @db.Decimal(6, 0)
+  id_sucursal        Int
+  salario            Int
+  departamento       departamentos @relation(fields: [id_departamento], references: [id_departamento], onDelete: NoAction, onUpdate: NoAction)
+  puesto             puestos @relation(fields: [id_puesto], references: [id_puesto], onDelete: NoAction, onUpdate: NoAction)
+  sucursal           sucursales @relation(fields: [id_sucursal], references: [id_sucursal], onDelete: NoAction, onUpdate: NoAction)
+  jefe               empleados?  @relation("JefeSubordinados", fields: [id_gerente], references: [id_empleado], onDelete: NoAction, onUpdate: NoAction)
+  subordinados       empleados[] @relation("JefeSubordinados")
+}
+
+model estados {
+  id_estado     Int        @id
+  nombre_estado String     @db.VarChar(60)
+  ciudades      ciudades[]
+}
+
+model puestos {
+  id_puesto     String @id @db.VarChar(10)
+  nombre_puesto String @db.VarChar(35)
+  salario_min   Int?
+  salario_max   Int?
+  empleados     empleados[]
+}
+
+model sucursales {
+  id_sucursal     Int           @id
+  nombre_sucursal String        @db.VarChar(150)
+  direccion       String        @db.VarChar(150)
+  codigo_postal   Int?
+  id_ciudad       Int
+  id_departamento Decimal       @db.Decimal(6, 0)
+  ciudades        ciudades      @relation(fields: [id_ciudad], references: [id_ciudad], onDelete: NoAction, onUpdate: NoAction)
+  departamentos   departamentos @relation(fields: [id_departamento], references: [id_departamento], onDelete: NoAction, onUpdate: NoAction)
+  empleados       empleados[]
+}

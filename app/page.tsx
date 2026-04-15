@@ -15,7 +15,7 @@ export default async function Home() {
           <p className="text-slate-400 mt-3 text-xl max-w-2xl leading-relaxed">
             Sistema Integral de Nómina y Recursos Humanos. Gestionando actualmente <span className="text-white font-bold">{employeeCount}</span> colaboradores activos.
           </p>
-        </div>
+        </div>scm-history-item:/home/gabriel/Documentos/oracle?%7B%22repositoryId%22%3A%22scm0%22%2C%22historyItemId%22%3A%22a5d5c005902816507a5e413fb4358094440dc72a%22%2C%22historyItemParentId%22%3A%22a1881b1f2d6960a1c476ab0e7d9b1c2b759d764b%22%2C%22historyItemDisplayId%22%3A%22a5d5c00%22%7D
       </header>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

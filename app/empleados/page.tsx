@@ -19,13 +19,15 @@ export default async function EmpleadosList() {
     <div className="animate-fade-in">
       <EmpleadoTable 
         initialEmpleados={empleados.map(e => ({
-          ...e,
-          salario: e.salario ? Number(e.salario) : null,
-          departamento: { id: e.departamento.id, nombre: e.departamento.nombre },
+          id: e.id,
+          nombre: e.nombre,
+          apellidos: `${e.apaterno} ${e.amaterno}`.trim(),
+          activo: true, // Asumir verdadero si el campo no existe
+          departamento: { id: Number(e.departamento.id), nombre: e.departamento.nombre },
           puesto: { id: e.puesto.id, nombre: e.puesto.nombre },
-          tipoContrato: e.tipoContrato
+          tipoContrato: null
         }))} 
-        departamentos={departamentos.map(d => ({ id: d.id, nombre: d.nombre }))} 
+        departamentos={departamentos.map(d => ({ id: Number(d.id), nombre: d.nombre }))} 
       />
     </div>
   );

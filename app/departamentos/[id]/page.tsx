@@ -8,11 +8,17 @@ export default async function DepartamentoDetailPage({ params }: { params: Promi
   const depto = await prisma.departamento.findUnique({
     where: { id: parseInt(id) },
     include: {
-      sucursal: {
+      sucursales: {
         include: { ciudad: { include: { estado: true } } }
       },
       empleados: {
-        include: { puesto: true }
+        include: { 
+          puesto: true,
+          // Añadimos la sucursal del empleado como respaldo
+          sucursal: {
+            include: { ciudad: { include: { estado: true } } }
+          }
+        }
       }
     }
   });
@@ -38,20 +44,32 @@ export default async function DepartamentoDetailPage({ params }: { params: Promi
             <h2 className="text-lg font-bold text-white mb-4 flex items-center gap-2">
               <Building2 size={18} className="text-blue-400" /> Ubicación
             </h2>
-            <div className="space-y-4">
-              <div>
-                <p className="text-xs text-slate-500 uppercase font-bold">Sucursal</p>
-                <p className="text-white">{depto.sucursal.nombre}</p>
-              </div>
-              <div>
-                <p className="text-xs text-slate-500 uppercase font-bold">Dirección</p>
-                <p className="text-white text-sm">{depto.sucursal.direccion}</p>
-              </div>
-              <div className="flex items-center gap-2 text-slate-400 text-sm">
-                <MapPin size={14} />
-                <span>{depto.sucursal.ciudad.nombre}, {depto.sucursal.ciudad.estado.nombre}</span>
-              </div>
-            </div>
+            {/* 
+                PROBLEMA: Algunos departamentos no tienen sucursal vinculada en la BD.
+                SOLUCION: Mostrar la sucursal del depto, y si no tiene, heredar la del primer empleado.
+            */}
+            {(() => {
+              const sucursalPrincipal = depto.sucursales[0] || depto.empleados[0]?.sucursal;
+              
+              return (
+                <div className="space-y-4">
+                  <div>
+                    <p className="text-xs text-slate-500 uppercase font-bold">Sucursal</p>
+                    <p className="text-white">{sucursalPrincipal?.nombre || 'No asignada'}</p>
+                  </div>
+                  <div>
+                    <p className="text-xs text-slate-500 uppercase font-bold">Dirección</p>
+                    <p className="text-white text-sm">{sucursalPrincipal?.direccion || 'Sin dirección'}</p>
+                  </div>
+                  <div className="flex items-center gap-2 text-slate-400 text-sm">
+                    <MapPin size={14} />
+                    <span>
+                      {sucursalPrincipal?.ciudad?.nombre || 'N/A'}, {sucursalPrincipal?.ciudad?.estado?.nombre || 'N/A'}
+                    </span>
+                  </div>
+                </div>
+              );
+            })()}
           </section>
 
           <div className="bg-blue-600/10 border border-blue-500/20 p-6 rounded-2xl text-center">
@@ -74,10 +92,10 @@ export default async function DepartamentoDetailPage({ params }: { params: Promi
                 <div key={emp.id} className="p-4 flex items-center justify-between hover:bg-slate-700/30 transition-colors">
                   <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center text-slate-300 font-bold uppercase">
-                      {emp.nombre[0]}{emp.apellidos[0]}
+                      {emp.nombre[0]}{(emp.apaterno + ' ' + (emp.amaterno || ''))[0]}
                     </div>
                     <div>
-                      <p className="text-white font-medium">{emp.nombre} {emp.apellidos}</p>
+                      <p className="text-white font-medium">{emp.nombre} {(emp.apaterno + ' ' + (emp.amaterno || ''))}</p>
                       <p className="text-xs text-slate-500 flex items-center gap-1">
                         <Briefcase size={12} /> {emp.puesto.nombre}
                       </p>

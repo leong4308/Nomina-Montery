@@ -4,10 +4,11 @@ import NuevoEmpleadoForm from "@/components/NuevoEmpleadoForm";
 
 export default async function EditarEmpleadoPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const [employee, departamentos, puestos] = await Promise.all([
+  const [employee, departamentos, puestos, sucursales] = await Promise.all([
     prisma.empleado.findUnique({ where: { id: parseInt(id) } }),
     prisma.departamento.findMany({ orderBy: { nombre: 'asc' } }),
-    prisma.puesto.findMany({ orderBy: { nombre: 'asc' } })
+    prisma.puesto.findMany({ orderBy: { nombre: 'asc' } }),
+    prisma.sucursal.findMany({ orderBy: { nombre: 'asc' } })
   ]);
 
   if (!employee) notFound();
@@ -15,11 +16,19 @@ export default async function EditarEmpleadoPage({ params }: { params: Promise<{
   return (
     <div className="animate-fade-in">
       <NuevoEmpleadoForm 
-        departamentos={departamentos.map(d => ({ id: d.id, nombre: d.nombre }))}
+        departamentos={departamentos.map(d => ({ id: Number(d.id), nombre: d.nombre }))}
         puestos={puestos.map(p => ({ id: p.id, nombre: p.nombre }))}
+        sucursales={sucursales.map(s => ({ id: Number(s.id), nombre: s.nombre }))}
         initialData={{
-          ...employee,
-          salario: employee.salario ? Number(employee.salario) : null
+          id: employee.id,
+          nombre: employee.nombre,
+          apellidos: `${employee.apaterno} ${employee.amaterno}`.trim(),
+          fechaIngreso: employee.fechaIngreso,
+          departamentoId: Number(employee.departamentoId),
+          puestoId: employee.puestoId,
+          sucursalId: Number(employee.sucursalId),
+          salario: employee.salario ? Number(employee.salario) : null,
+          telefono: employee.telefono
         }}
       />
     </div>

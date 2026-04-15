@@ -8,9 +8,10 @@ import { crearSucursal } from "@/app/actions/sucursal";
 
 interface Props {
   ciudades: { id: number; nombre: string }[];
+  departamentos: { id: number; nombre: string }[];
 }
 
-export default function NuevaSucursalForm({ ciudades }: Props) {
+export default function NuevaSucursalForm({ ciudades, departamentos }: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -85,6 +86,34 @@ export default function NuevaSucursalForm({ ciudades }: Props) {
                 <option key={c.id} value={c.id}>{c.nombre}</option>
               ))}
             </select>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-slate-300 flex items-center gap-2">
+              <Building size={16} className="text-pink-400" /> Departamento Principal
+            </label>
+            <select 
+              required 
+              name="departamentoId"
+              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+            >
+              <option value="">Selecciona un departamento...</option>
+              {departamentos.map(d => (
+                <option key={d.id} value={d.id}>{d.nombre}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-slate-300 flex items-center gap-2">
+              <MapPin size={16} className="text-yellow-400" /> Código Postal (Opcional)
+            </label>
+            <input 
+              name="codigo_postal" 
+              type="number" 
+              placeholder="Ej. 64000"
+              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+            />
           </div>
         </div>
 

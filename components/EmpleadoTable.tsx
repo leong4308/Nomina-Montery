@@ -11,7 +11,7 @@ interface Empleado {
   apellidos: string;
   activo: boolean;
   departamento: { id: number; nombre: string };
-  puesto: { id: number; nombre: string };
+  puesto: { id: string; nombre: string };
   tipoContrato: string | null;
 }
 

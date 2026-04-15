@@ -8,8 +8,9 @@ export default async function EmpleadoDetailPage({ params }: { params: Promise<{
   const employee = await prisma.empleado.findUnique({
     where: { id: parseInt(id) },
     include: {
-      departamento: {
-        include: { sucursal: { include: { ciudad: { include: { estado: true } } } } }
+      departamento: true,
+      sucursal: {
+        include: { ciudad: { include: { estado: true } } }
       },
       puesto: true
     }
@@ -26,7 +27,7 @@ export default async function EmpleadoDetailPage({ params }: { params: Promise<{
             <ArrowLeft size={20} />
           </Link>
           <div>
-            <h1 className="text-3xl font-bold text-white">{employee.nombre} {employee.apellidos}</h1>
+            <h1 className="text-3xl font-bold text-white">{employee.nombre} {employee.apaterno} {employee.amaterno}</h1>
             <p className="text-slate-400">Expediente de Empleado #{employee.id}</p>
           </div>
         </div>
@@ -52,7 +53,7 @@ export default async function EmpleadoDetailPage({ params }: { params: Promise<{
               </div>
               <div className="space-y-1">
                 <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">Salario Diario Base</p>
-                <p className="text-emerald-400 font-bold text-lg">${Number(employee.puesto.salarioBase).toLocaleString()}</p>
+                <p className="text-emerald-400 font-bold text-lg">${Number(employee.puesto.salario_min || 0).toLocaleString()}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">Departamento</p>
@@ -63,8 +64,8 @@ export default async function EmpleadoDetailPage({ params }: { params: Promise<{
                 <p className="text-white font-medium">{employee.fechaIngreso.toLocaleDateString('es-MX', { dateStyle: 'long' })}</p>
               </div>
               <div className="space-y-1">
-                <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">Tipo de Contrato</p>
-                <p className="text-blue-400 font-bold">{employee.tipoContrato || 'Planta / General'}</p>
+                <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">Teléfono</p>
+                <p className="text-blue-400 font-bold">{employee.telefono || 'No registrado'}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">Sueldo Asignado</p>
@@ -82,47 +83,38 @@ export default async function EmpleadoDetailPage({ params }: { params: Promise<{
             <div className="grid grid-cols-2 gap-6">
               <div className="space-y-1">
                 <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">Sucursal</p>
-                <p className="text-white font-medium">{employee.departamento.sucursal.nombre}</p>
+                <p className="text-white font-medium">{employee.sucursal?.nombre || 'No asignada'}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">Dirección</p>
-                <p className="text-white font-medium">{employee.departamento.sucursal.direccion}</p>
+                <p className="text-white font-medium">{employee.sucursal?.direccion || 'Sin dirección'}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">Ciudad/Estado</p>
                 <p className="text-white font-medium">
-                  {employee.departamento.sucursal.ciudad.nombre}, {employee.departamento.sucursal.ciudad.estado.nombre}
+                  {employee.sucursal?.ciudad?.nombre || 'N/A'}, {employee.sucursal?.ciudad?.estado?.nombre || 'N/A'}
                 </p>
               </div>
             </div>
           </section>
         </div>
 
-        {/* Columna Derecha: Identificadores Fiscales */}
+        {/* Columna Derecha: Resumen Rápido */}
         <div className="space-y-8">
           <section className="bg-slate-900 border border-blue-500/20 p-6 rounded-2xl shadow-xl shadow-blue-500/5">
             <h2 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-              <IdCard size={20} className="text-emerald-400" /> Identificadores
+              <User size={20} className="text-blue-400" /> Estatus del Empleado
             </h2>
             <div className="space-y-6">
               <div className="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
-                <p className="text-xs text-slate-500 uppercase font-black mb-1">RFC</p>
-                <p className="text-white font-mono text-lg">{employee.rfc || 'No registrado'}</p>
+                <p className="text-xs text-slate-500 uppercase font-black mb-1">ID Fiscal (ID Empleado)</p>
+                <p className="text-white font-mono text-lg">#{employee.id}</p>
               </div>
-              <div className="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
-                <p className="text-xs text-slate-500 uppercase font-black mb-1">CURP</p>
-                <p className="text-white font-mono">{employee.curp || 'No registrado'}</p>
-              </div>
-              <div className="p-4 bg-slate-800/80 rounded-xl border border-slate-700">
-                <p className="text-xs text-slate-500 uppercase font-black mb-1">Número Seguro Social (NSS)</p>
-                <p className="text-white font-mono">{employee.nss || 'No registrado'}</p>
+              <div className="p-4 bg-slate-800/80 rounded-xl border border-emerald-500/20 bg-emerald-500/5 text-center">
+                <span className="text-emerald-400 font-bold uppercase tracking-widest text-sm">Registro Activo</span>
               </div>
             </div>
           </section>
-
-          <div className={`p-4 rounded-xl text-center border font-bold ${employee.activo ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-400' : 'bg-rose-500/10 border-rose-500/20 text-rose-400'}`}>
-            ESTADO: {employee.activo ? 'ACTIVO' : 'INACTIVO'}
-          </div>
         </div>
       </div>
     </div>

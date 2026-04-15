@@ -6,8 +6,8 @@
             "server": "localhost",
             "port": 5432,
             "driver": "PostgreSQL",
-            "name": "Nomina Monterrey",
-            "database": "nomina_monterrey",
+            "name": "db_monterrey",
+            "database": "db_monterrey",
             "username": "gabriel"
         }
     ]

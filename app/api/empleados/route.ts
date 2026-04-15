@@ -21,9 +21,10 @@ export async function POST(request: Request) {
     const nuevoEmpleado = await prisma.empleado.create({
       data: {
         nombre: data.nombre,
-        apellidos: data.apellidos,
-        departamentoId: parseInt(data.departamentoId),
-        puestoId: parseInt(data.puestoId),
+        apaterno: data.apellidos?.split(' ')[0] || '',
+        amaterno: data.apellidos?.split(' ').slice(1).join(' ') || '',
+        departamentoId: Number(data.departamentoId),
+        puestoId: String(data.puestoId),
         fechaIngreso: new Date(data.fechaIngreso),
       }
     })

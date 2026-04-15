@@ -28,7 +28,8 @@ export default function RootLayout({
               <NavItem href="/empleados" icon="👥" label="Empleados" />
               <NavItem href="/sucursales" icon="🏢" label="Sucursales" />
               <NavItem href="/departamentos" icon="📂" label="Departamentos" />
-              <NavItem href="/reporte-nomina" icon="📄" label="Reporte Nómina" />
+              <NavItem href="/reporte-nomina" icon="📄" label="Generar Nómina" />
+              <NavItem href="/reportes" icon="📊" label="Reportes Especiales" />
             </nav>
           </aside>
           

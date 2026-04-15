@@ -8,11 +8,22 @@ import { crearEmpleado, editarEmpleado } from "@/app/actions/empleado";
 
 interface Props {
   departamentos: { id: number; nombre: string }[];
-  puestos: { id: number; nombre: string }[];
-  initialData?: any; // Datos del empleado si estamos editando
+  puestos: { id: string; nombre: string }[];
+  sucursales: { id: number; nombre: string }[];
+  initialData?: {
+    id: number;
+    nombre: string;
+    apellidos: string;
+    fechaIngreso: Date | string;
+    departamentoId: number;
+    puestoId: string;
+    sucursalId: number;
+    salario: number | null;
+    telefono: string | null;
+  };
 }
 
-export default function NuevoEmpleadoForm({ departamentos, puestos, initialData }: Props) {
+export default function NuevoEmpleadoForm({ departamentos, puestos, sucursales, initialData }: Props) {
   const isEdit = !!initialData;
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -62,10 +73,10 @@ export default function NuevoEmpleadoForm({ departamentos, puestos, initialData 
       <form action={handleSubmit} className="space-y-6">
         <div className="bg-slate-800/50 p-8 rounded-2xl border border-slate-700/50 shadow-xl">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {/* Datos Personales */}
+            {/* Columna Izquierda: Identidad */}
             <div className="space-y-6">
               <h2 className="text-lg font-semibold text-blue-400 flex items-center gap-2">
-                <User size={18} /> Datos Personales
+                <User size={18} /> Identidad
               </h2>
               
               <div className="space-y-2">
@@ -74,35 +85,25 @@ export default function NuevoEmpleadoForm({ departamentos, puestos, initialData 
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Apellidos</label>
-                <input required name="apellidos" type="text" defaultValue={initialData?.apellidos} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" />
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">RFC</label>
-                <input name="rfc" type="text" maxLength={13} defaultValue={initialData?.rfc} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all uppercase" placeholder="ABCD123456XXX" />
+                <label className="text-sm font-medium text-slate-300">Apellidos (Paterno y Materno)</label>
+                <input required name="apellidos" type="text" defaultValue={initialData?.apellidos} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Ej. Perez Garcia" />
               </div>
             </div>
 
-            {/* Datos Fiscales y Laborales */}
+            {/* Columna Derecha: Contacto e Ingreso */}
             <div className="space-y-6">
               <h2 className="text-lg font-semibold text-emerald-400 flex items-center gap-2">
-                <FileText size={18} /> Identificadores
+                <Calendar size={18} /> Información de Contacto e Ingreso
               </h2>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">CURP</label>
-                <input name="curp" type="text" maxLength={18} defaultValue={initialData?.curp} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all uppercase" />
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">NSS (Seguro Social)</label>
-                <input name="nss" type="text" maxLength={11} defaultValue={initialData?.nss} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" />
-              </div>
 
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-300">Fecha de Ingreso</label>
                 <input required name="fechaIngreso" type="date" defaultValue={initialData?.fechaIngreso ? new Date(initialData.fechaIngreso).toISOString().split('T')[0] : ''} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all [color-scheme:dark]" />
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-slate-300">Teléfono (Opcional)</label>
+                <input name="telefono" type="tel" defaultValue={initialData?.telefono || ''} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="811 000 0000" />
               </div>
             </div>
           </div>
@@ -120,12 +121,12 @@ export default function NuevoEmpleadoForm({ departamentos, puestos, initialData 
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Tipo de Contrato (PDF)</label>
-                <select name="tipoContrato" defaultValue={initialData?.tipoContrato} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                <label className="text-sm font-medium text-slate-300 flex items-center gap-2">
+                  <Building2 size={16} /> Sucursal
+                </label>
+                <select required name="sucursalId" defaultValue={initialData?.sucursalId} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all">
                   <option value="">Seleccione...</option>
-                  <option value="Permanente">Permanente</option>
-                  <option value="Temporal">Temporal</option>
-                  <option value="Honorarios">Honorarios</option>
+                  {sucursales.map(s => <option key={s.id} value={s.id}>{s.nombre}</option>)}
                 </select>
               </div>
             </div>
@@ -143,19 +144,12 @@ export default function NuevoEmpleadoForm({ departamentos, puestos, initialData 
 
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-300">Sueldo Mensual (Opcional)</label>
-                <input name="salario" type="number" step="0.01" defaultValue={initialData?.salario} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Dejar vacío para usar sueldo base del puesto" />
+                <input name="salario" type="number" step="0.01" defaultValue={initialData?.salario ?? ''} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Dejar vacío para usar sueldo base del puesto" />
               </div>
             </div>
           </div>
 
-          {isEdit && (
-            <div className="mt-8 pt-8 border-t border-slate-700/50">
-              <label className="flex items-center gap-3 cursor-pointer">
-                <input type="checkbox" name="activo" value="true" defaultChecked={initialData?.activo} className="w-5 h-5 accent-blue-500" />
-                <span className="text-slate-300 font-medium">Empleado Activo</span>
-              </label>
-            </div>
-          )}
+          {/* Campo Activo eliminado por no existir en el schema actual */}
         </div>
 
         <div className="flex justify-end space-x-4">
