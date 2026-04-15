@@ -4,7 +4,7 @@ import { Trash2 } from "lucide-react";
 import { eliminarPuesto } from "@/app/actions/puesto";
 
 interface Props {
-  id: number;
+  id: string;
   hasEmployees: boolean;
 }
 

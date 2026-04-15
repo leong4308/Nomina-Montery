@@ -31,7 +31,7 @@ export async function getReporteAntiguedad() {
       e.fecha_contratacion,
       d.id_departamento::int as id_departamento, 
       d.nombre_departamento,
-      FLOOR(EXTRACT(DAY FROM (AGE(CURRENT_DATE, e.fecha_contratacion))) / 7)::int as semanas
+      ((CURRENT_DATE - e.fecha_contratacion) / 7)::int as semanas
     FROM empleados e
     JOIN departamentos d ON e.id_departamento = d.id_departamento
     WHERE d.id_departamento = 20

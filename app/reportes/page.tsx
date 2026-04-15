@@ -34,6 +34,7 @@ export default function ReportesEspeciales() {
         case 5: result = await getReporteJefe(); break;
         case 6: result = await getReporteSubordinados(); break;
         case 7: result = await getReporteGeografico(); break;
+        case 8: result = query ? await buscarFicha(query) : []; break;
         case 9: result = await getSueldosBajos(); break;
         case 10: result = await getEmpleadosSinSubordinados(); break;
       }
@@ -55,6 +56,20 @@ export default function ReportesEspeciales() {
 
   const handleSearch = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (activeTab === 8) {
+      setLoading(true);
+      try {
+        const result = await buscarFicha(query);
+        const serializedResult = JSON.parse(JSON.stringify(result, (key, value) => {
+          return typeof value === 'bigint' ? value.toString() : value;
+        }));
+        setData(serializedResult);
+      } catch (e) {
+        setData([]);
+      } finally {
+        setLoading(false);
+      }
+    }
   };
 
   // Filtrado local para todos los reportes
@@ -73,8 +88,9 @@ export default function ReportesEspeciales() {
     { id: 5, name: "5. Puestos y Jefes" },
     { id: 6, name: "6. Jefes y Equipos" },
     { id: 7, name: "7. Mapa Geográfico" },
-    { id: 9, name: "8. Menor a IT_PROG" },
-    { id: 10, name: "9. Sin Subordinados" },
+    { id: 8, name: "8. Buscar Ficha Colaborador" },
+    { id: 9, name: "9. Menor a IT_PROG" },
+    { id: 10, name: "10. Sin Subordinados" },
   ];
 
   return (
@@ -119,17 +135,29 @@ export default function ReportesEspeciales() {
           {activeTab && (
             <div className="mb-6 flex space-x-4 items-end bg-slate-800/40 p-6 rounded-2xl border border-slate-700/50">
               <div className="flex-1">
-                <label className="block text-sm font-medium text-slate-400 mb-2">Filtrar resultados del reporte activo</label>
-                <div className="relative">
-                  <Search className="absolute left-3 top-3.5 text-slate-500" size={18} />
-                  <input 
-                    type="text" 
-                    value={query}
-                    onChange={e => setQuery(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
-                    placeholder="Ej. Almacén, Ventas, Juan..."
-                  />
-                </div>
+                <label className="block text-sm font-medium text-slate-400 mb-2">
+                  {activeTab === 8 ? "Buscar por nombre o apellido paterno" : "Filtrar resultados del reporte activo"}
+                </label>
+                <form onSubmit={handleSearch} className="relative flex gap-2">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3 top-3.5 text-slate-500" size={18} />
+                    <input 
+                      type="text" 
+                      value={query}
+                      onChange={e => setQuery(e.target.value)}
+                      className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-10 pr-4 py-3 text-white focus:ring-2 focus:ring-indigo-500 focus:border-transparent outline-none transition-all"
+                      placeholder={activeTab === 8 ? "Ej. Juan Perez..." : "Ej. Almacén, Ventas, Juan..."}
+                    />
+                  </div>
+                  {activeTab === 8 && (
+                    <button 
+                      type="submit"
+                      className="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold transition-all shadow-lg shadow-indigo-500/20"
+                    >
+                      Buscar
+                    </button>
+                  )}
+                </form>
               </div>
             </div>
           )}
@@ -139,7 +167,17 @@ export default function ReportesEspeciales() {
               <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-500"></div>
             </div>
           ) : data ? (
-            <div className="overflow-x-auto rounded-xl border border-slate-700/50 shadow-2xl">
+            <div className="flex-1 flex flex-col">
+              <div className="mb-4 flex justify-between items-center">
+                <h2 className="text-2xl font-bold text-white">
+                  {tabs.find(t => t.id === activeTab)?.name.split('. ')[1] || "Resultados"}
+                </h2>
+                <span className="text-slate-500 text-sm bg-slate-800 px-3 py-1 rounded-full border border-slate-700">
+                  {filteredData.length} registros encontrados
+                </span>
+              </div>
+              
+              <div className="overflow-x-auto rounded-xl border border-slate-700/50 shadow-2xl">
               {filteredData.length === 0 ? (
                 <div className="p-12 text-center text-slate-500 flex flex-col items-center">
                   <FileText size={48} className="mb-4 opacity-20" />
@@ -173,6 +211,7 @@ export default function ReportesEspeciales() {
                 </table>
               )}
             </div>
+          </div>
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center text-slate-500">
               <BarChart3 size={64} className="mb-6 opacity-10" />

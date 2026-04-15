@@ -4,22 +4,25 @@ import { prisma } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 
 export async function crearPuesto(formData: FormData) {
+  const id = formData.get("id") as string;
   const nombre = formData.get("nombre") as string;
-  const salarioBase = parseFloat(formData.get("salarioBase") as string);
+  const salario_min = parseInt(formData.get("salario_min") as string);
+  const salario_max = parseInt(formData.get("salario_max") as string);
 
-  if (!nombre || isNaN(salarioBase)) {
-    return { success: false, error: "Nombre y salario base son requeridos." };
+  if (!id || !nombre || isNaN(salario_min)) {
+    return { success: false, error: "ID, Nombre y salario mínimo son requeridos." };
   }
 
   try {
     await prisma.puesto.create({
       data: {
+        id,
         nombre,
-        salarioBase,
+        salario_min,
+        salario_max
       },
     });
     revalidatePath("/puestos");
-    revalidatePath("/empleados/nuevo");
     return { success: true };
   } catch (error) {
     console.error("Error al crear puesto:", error);
@@ -27,7 +30,7 @@ export async function crearPuesto(formData: FormData) {
   }
 }
 
-export async function eliminarPuesto(id: number) {
+export async function eliminarPuesto(id: string) {
   try {
     // Verificar si hay empleados con este puesto
     const count = await prisma.empleado.count({

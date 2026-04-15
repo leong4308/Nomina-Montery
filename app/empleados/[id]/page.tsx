@@ -65,7 +65,7 @@ export default async function EmpleadoDetailPage({ params }: { params: Promise<{
               </div>
               <div className="space-y-1">
                 <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">Teléfono</p>
-                <p className="text-blue-400 font-bold">{employee.telefono || 'No registrado'}</p>
+                <p className="text-blue-400 font-bold">{employee.telefono?.toString() || 'No registrado'}</p>
               </div>
               <div className="space-y-1">
                 <p className="text-xs text-slate-500 uppercase tracking-wider font-bold">Sueldo Asignado</p>

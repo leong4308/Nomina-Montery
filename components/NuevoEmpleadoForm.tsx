@@ -10,20 +10,23 @@ interface Props {
   departamentos: { id: number; nombre: string }[];
   puestos: { id: string; nombre: string }[];
   sucursales: { id: number; nombre: string }[];
+  empleados: { id: number; nombre: string; apaterno: string }[];
   initialData?: {
     id: number;
     nombre: string;
-    apellidos: string;
+    apaterno: string;
+    amaterno: string | null;
     fechaIngreso: Date | string;
     departamentoId: number;
     puestoId: string;
     sucursalId: number;
+    gerenteId: number | null;
     salario: number | null;
     telefono: string | null;
   };
 }
 
-export default function NuevoEmpleadoForm({ departamentos, puestos, sucursales, initialData }: Props) {
+export default function NuevoEmpleadoForm({ departamentos, puestos, sucursales, empleados, initialData }: Props) {
   const isEdit = !!initialData;
   const router = useRouter();
   const [loading, setLoading] = useState(false);
@@ -60,7 +63,7 @@ export default function NuevoEmpleadoForm({ departamentos, puestos, sucursales, 
           <ArrowLeft size={20} />
         </Link>
         <h1 className="text-3xl font-bold text-white">
-          {isEdit ? `Editar: ${initialData.nombre} ${initialData.apellidos}` : "Alta de Nuevo Empleado"}
+          {isEdit ? `Editar: ${initialData.nombre} ${initialData.apaterno}` : "Alta de Nuevo Empleado"}
         </h1>
       </div>
 
@@ -80,13 +83,24 @@ export default function NuevoEmpleadoForm({ departamentos, puestos, sucursales, 
               </h2>
               
               <div className="space-y-2">
+                <label className="text-sm font-medium text-slate-300">ID Empleado</label>
+                <input required name="id" type="number" defaultValue={initialData?.id} disabled={isEdit} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all disabled:opacity-50" />
+              </div>
+
+              <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-300">Nombre(s)</label>
                 <input required name="nombre" type="text" defaultValue={initialData?.nombre} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" />
               </div>
 
-              <div className="space-y-2">
-                <label className="text-sm font-medium text-slate-300">Apellidos (Paterno y Materno)</label>
-                <input required name="apellidos" type="text" defaultValue={initialData?.apellidos} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" placeholder="Ej. Perez Garcia" />
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-slate-300">Apellido Paterno</label>
+                  <input required name="apaterno" type="text" defaultValue={initialData?.apaterno} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" />
+                </div>
+                <div className="space-y-2">
+                  <label className="text-sm font-medium text-slate-300">Apellido Materno</label>
+                  <input name="amaterno" type="text" defaultValue={initialData?.amaterno || ''} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" />
+                </div>
               </div>
             </div>
 
@@ -139,6 +153,18 @@ export default function NuevoEmpleadoForm({ departamentos, puestos, sucursales, 
                 <select required name="puestoId" defaultValue={initialData?.puestoId} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all">
                   <option value="">Seleccione...</option>
                   {puestos.map(p => <option key={p.id} value={p.id}>{p.nombre}</option>)}
+                </select>
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-slate-300 flex items-center gap-2">
+                  <User size={16} /> Jefe Directo (Opcional)
+                </label>
+                <select name="gerenteId" defaultValue={initialData?.gerenteId || ''} className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all">
+                  <option value="">Ninguno</option>
+                  {empleados.filter(e => e.id !== initialData?.id).map(e => (
+                    <option key={e.id} value={e.id}>{e.nombre} {e.apaterno}</option>
+                  ))}
                 </select>
               </div>
 

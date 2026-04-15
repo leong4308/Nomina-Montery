@@ -34,8 +34,9 @@ export default async function PuestosPage() {
             <table className="w-full text-left">
               <thead className="bg-slate-800/80 text-slate-400 text-xs uppercase tracking-wider">
                 <tr>
+                  <th className="px-6 py-4 font-medium">ID</th>
                   <th className="px-6 py-4 font-medium">Nombre del Puesto</th>
-                  <th className="px-6 py-4 font-medium">Salario Base</th>
+                  <th className="px-6 py-4 font-medium">Rango Salarial</th>
                   <th className="px-6 py-4 font-medium text-center">Empleados</th>
                   <th className="px-6 py-4 font-medium text-right">Acciones</th>
                 </tr>
@@ -43,6 +44,7 @@ export default async function PuestosPage() {
               <tbody className="divide-y divide-slate-700/50">
                 {puestos.map((p) => (
                   <tr key={p.id} className="hover:bg-slate-700/30 transition-colors group">
+                    <td className="px-6 py-4 text-xs font-mono text-slate-500">{p.id}</td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-3">
                         <div className="p-2 bg-slate-700 rounded-lg text-slate-400 group-hover:text-blue-400 transition-colors">
@@ -52,9 +54,13 @@ export default async function PuestosPage() {
                       </div>
                     </td>
                     <td className="px-6 py-4">
-                      <div className="flex items-center gap-1.5 text-emerald-400 font-mono font-bold">
-                        <Banknote size={14} />
-                        ${Number(p.salarioBase).toLocaleString('es-MX', { minimumFractionDigits: 2 })}
+                      <div className="flex flex-col text-sm">
+                        <div className="text-emerald-400 font-bold">
+                          Min: ${p.salario_min?.toLocaleString()}
+                        </div>
+                        <div className="text-emerald-500/60">
+                          Max: ${p.salario_max?.toLocaleString()}
+                        </div>
                       </div>
                     </td>
                     <td className="px-6 py-4 text-center">

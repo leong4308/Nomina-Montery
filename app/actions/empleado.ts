@@ -8,20 +8,20 @@ import { redirect } from "next/navigation";
 export async function crearEmpleado(formData: FormData) {
   try {
     const nombre = formData.get("nombre") as string;
-    const apellidos = formData.get("apellidos") as string;
-    const apaterno = apellidos.split(' ')[0] || '';
-    const amaterno = apellidos.split(' ').slice(1).join(' ') || '';
+    const apaterno = formData.get("apaterno") as string;
+    const amaterno = (formData.get("amaterno") as string) || null;
     
+    const id = Number(formData.get("id"));
     const fechaIngreso = new Date(formData.get("fechaIngreso") as string);
     const departamentoId = Number(formData.get("departamentoId"));
     const puestoId = formData.get("puestoId") as string;
     const sucursalId = Number(formData.get("sucursalId"));
+    const gerenteIdRaw = formData.get("gerenteId");
+    const gerenteId = gerenteIdRaw ? Number(gerenteIdRaw) : null;
     const salarioRaw = formData.get("salario") as string;
     const salario = salarioRaw ? parseFloat(salarioRaw) : 0;
-    const telefono = (formData.get("telefono") as string) || null;
-    
-    // Campos requeridos por el schema
-    const id = Math.floor(Math.random() * 1000000);
+    const telefonoRaw = formData.get("telefono") as string;
+    const telefono = telefonoRaw ? BigInt(telefonoRaw.replace(/\D/g, '')) : null;
 
     await prisma.empleado.create({
       data: { 
@@ -34,6 +34,7 @@ export async function crearEmpleado(formData: FormData) {
         departamentoId, 
         puestoId, 
         sucursalId,
+        gerenteId,
         salario
       },
     });
@@ -51,17 +52,19 @@ export async function crearEmpleado(formData: FormData) {
 export async function editarEmpleado(id: number, formData: FormData) {
   try {
     const nombre = formData.get("nombre") as string;
-    const apellidos = formData.get("apellidos") as string;
-    const apaterno = apellidos.split(' ')[0] || '';
-    const amaterno = apellidos.split(' ').slice(1).join(' ') || '';
+    const apaterno = formData.get("apaterno") as string;
+    const amaterno = (formData.get("amaterno") as string) || null;
     
     const fechaIngreso = new Date(formData.get("fechaIngreso") as string);
     const departamentoId = Number(formData.get("departamentoId"));
     const puestoId = formData.get("puestoId") as string;
     const sucursalId = Number(formData.get("sucursalId"));
+    const gerenteIdRaw = formData.get("gerenteId");
+    const gerenteId = gerenteIdRaw ? Number(gerenteIdRaw) : null;
     const salarioRaw = formData.get("salario") as string;
     const salario = salarioRaw ? parseFloat(salarioRaw) : 0;
-    const telefono = (formData.get("telefono") as string) || null;
+    const telefonoRaw = formData.get("telefono") as string;
+    const telefono = telefonoRaw ? BigInt(telefonoRaw.replace(/\D/g, '')) : null;
 
     await prisma.empleado.update({
       where: { id },
@@ -74,6 +77,7 @@ export async function editarEmpleado(id: number, formData: FormData) {
         departamentoId, 
         puestoId,
         sucursalId,
+        gerenteId,
         salario
       },
     });

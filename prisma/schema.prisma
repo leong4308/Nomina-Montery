@@ -17,7 +17,7 @@ model Ciudad {
 }
 
 model Departamento {
-  id          Int    @id @map("id_departamento") @db.Int(6, 0)
+  id          Int    @id @map("id_departamento")
   nombre      String     @map("nombre_departamento") @db.VarChar(30)
   sucursales  Sucursal[]
   empleados   Empleado[]
@@ -27,14 +27,14 @@ model Departamento {
 
 model Empleado {
   id                 Int            @id @map("id_empleado")
-  nombre             String         @db.VarChar(60)
-  apaterno           String         @db.VarChar(60)
-  amaterno           String         @db.VarChar(60)
-  telefono           String?        @db.VarChar(20)
+  nombre             String         @db.VarChar(35)
+  apaterno           String         @db.VarChar(35)
+  amaterno           String?        @db.VarChar(35)
+  telefono           BigInt?
   fechaIngreso       DateTime       @map("fecha_contratacion") @db.Date
   puestoId           String         @map("id_puesto") @db.VarChar(10)
   gerenteId          Int?           @map("id_gerente")
-  departamentoId     Int        @map("id_departamento") @db.Int(6, 0)
+  departamentoId     Int            @map("id_departamento")
   sucursalId         Int            @map("id_sucursal")
   salario            Int
   
@@ -67,11 +67,11 @@ model Puesto {
 
 model Sucursal {
   id              Int           @id @map("id_sucursal")
-  nombre          String        @map("nombre_sucursal") @db.VarChar(150)
-  direccion       String        @db.VarChar(150)
+  nombre          String        @map("nombre_sucursal") @db.VarChar(40)
+  direccion       String        @db.VarChar(40)
   codigo_postal   Int?
   ciudadId        Int           @map("id_ciudad")
-  departamentoId  Int       @map("id_departamento") @db.Int(6, 0)
+  departamentoId  Int           @map("id_departamento")
   
   ciudad          Ciudad        @relation(fields: [ciudadId], references: [id], onDelete: NoAction, onUpdate: NoAction)
   departamento    Departamento  @relation(fields: [departamentoId], references: [id], onDelete: NoAction, onUpdate: NoAction)

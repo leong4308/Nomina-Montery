@@ -40,6 +40,16 @@ export default function NuevoPuestoForm() {
 
       <form ref={formRef} action={handleSubmit} className="space-y-4">
         <div className="space-y-2">
+          <label className="text-sm font-medium text-slate-300">ID del Puesto</label>
+          <input 
+            required 
+            name="id" 
+            type="text" 
+            placeholder="Ej. IT_PROG"
+            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" 
+          />
+        </div>
+        <div className="space-y-2">
           <label className="text-sm font-medium text-slate-300">Nombre del Puesto</label>
           <input 
             required 
@@ -49,17 +59,25 @@ export default function NuevoPuestoForm() {
             className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" 
           />
         </div>
-        <div className="space-y-2">
-          <label className="text-sm font-medium text-slate-300">Salario Base Mensual</label>
-          <div className="relative">
-            <span className="absolute left-3 top-2.5 text-slate-500">$</span>
+        <div className="grid grid-cols-2 gap-4">
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-slate-300">Mínimo</label>
             <input 
               required 
-              name="salarioBase" 
+              name="salario_min" 
               type="number" 
-              step="0.01"
-              placeholder="0.00"
-              className="w-full bg-slate-900 border border-slate-700 rounded-lg pl-8 pr-4 py-2.5 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" 
+              placeholder="0"
+              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" 
+            />
+          </div>
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-slate-300">Máximo</label>
+            <input 
+              required 
+              name="salario_max" 
+              type="number" 
+              placeholder="0"
+              className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all" 
             />
           </div>
         </div>
