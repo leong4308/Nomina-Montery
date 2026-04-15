@@ -14,6 +14,7 @@ import {
   getEmpleadosSinSubordinados
 } from "../actions/reportes";
 import { FileText, Search, BarChart3, Map, Users } from "lucide-react";
+import { formatNumber } from "@/lib/format";
 
 export default function ReportesEspeciales() {
   const [activeTab, setActiveTab] = useState<number>(1);
@@ -202,6 +203,7 @@ export default function ReportesEspeciales() {
                             {val === null ? <span className="text-slate-600 italic">N/A</span> 
                              : val instanceof Date ? val.toLocaleDateString()
                              : typeof val === 'object' ? val.toString()
+                             : typeof val === 'number' ? formatNumber(val)
                              : val}
                           </td>
                         ))}

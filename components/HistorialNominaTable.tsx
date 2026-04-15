@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Search, Calendar, Download, Trash2 } from "lucide-react";
+import { formatNumber } from "@/lib/format";
 
 interface NominaHistorica {
   id: number;
@@ -93,10 +94,10 @@ export default function HistorialNominaTable({ data }: Props) {
                     <div className="text-xs text-blue-400 font-bold uppercase">{r.periodo}</div>
                     <div className="text-[11px] text-slate-400">{r.empleado.departamento.sucursal.nombre}</div>
                   </td>
-                  <td className="px-6 py-4 text-right text-slate-300 font-mono text-sm">${Number(r.salarioBase).toLocaleString()}</td>
-                  <td className="px-6 py-4 text-right text-emerald-400/90 font-mono text-sm">+${Number(r.percepciones).toLocaleString()}</td>
-                  <td className="px-6 py-4 text-right text-rose-400/90 font-mono text-sm">-${Number(r.deducciones).toLocaleString()}</td>
-                  <td className="px-6 py-4 text-right font-black text-blue-400 font-mono text-base">${Number(r.totalNeto).toLocaleString()}</td>
+                  <td className="px-6 py-4 text-right text-slate-300 font-mono text-sm">${formatNumber(r.salarioBase)}</td>
+                  <td className="px-6 py-4 text-right text-emerald-400/90 font-mono text-sm">+${formatNumber(r.percepciones)}</td>
+                  <td className="px-6 py-4 text-right text-rose-400/90 font-mono text-sm">-${formatNumber(r.deducciones)}</td>
+                  <td className="px-6 py-4 text-right font-black text-blue-400 font-mono text-base">${formatNumber(r.totalNeto)}</td>
                 </tr>
               )) : (
                 <tr>

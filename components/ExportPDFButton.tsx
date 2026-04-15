@@ -3,6 +3,7 @@
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { Download } from "lucide-react";
+import { formatNumber } from "@/lib/format";
 
 interface ReporteData {
   nombre: string;
@@ -54,15 +55,15 @@ export default function ExportPDFButton({ data }: { data: ReporteData[] }) {
         r.departamentoNombre,
         r.sucursalNombre,
         r.puestoNombre,
-        `$${r.salarioBase.toLocaleString()}`,
-        `$${r.percepciones.toLocaleString()}`,
-        `$${r.isr.toLocaleString()}`,
-        `$${r.deducciones.toLocaleString()}`,
-        `$${r.totalNeto.toLocaleString()}`,
+        `$${formatNumber(r.salarioBase)}`,
+        `$${formatNumber(r.percepciones)}`,
+        `$${formatNumber(r.isr)}`,
+        `$${formatNumber(r.deducciones)}`,
+        `$${formatNumber(r.totalNeto)}`,
       ]),
       foot: [[
         { content: 'NOMINA TOTAL DISPERSADA:', colSpan: 8, styles: { halign: 'right', fontStyle: 'bold' } },
-        { content: `$${granTotal.toLocaleString()} MXN`, styles: { halign: 'right', fontStyle: 'bold', fillColor: [241, 245, 249] } }
+        { content: `$${formatNumber(granTotal)} MXN`, styles: { halign: 'right', fontStyle: 'bold', fillColor: [241, 245, 249] } }
       ]],
       theme: "striped",
       styles: { fontSize: 8, cellPadding: 2 },

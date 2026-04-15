@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Search, Filter, Calendar } from "lucide-react";
 import ExportPDFButton from "./ExportPDFButton";
+import { formatNumber } from "@/lib/format";
 
 interface NominaItem {
   id: number;
@@ -54,11 +55,11 @@ export default function ReporteNominaTable({ data, departamentos, sucursales }: 
         </div>
         <div className="bg-slate-800/50 p-6 rounded-xl border border-slate-700 flex flex-col justify-center items-center">
           <span className="text-slate-400 text-sm font-medium mb-1">Total Percepciones</span>
-          <span className="text-3xl font-black text-emerald-400">${filteredData.reduce((a, b) => a + b.percepciones, 0).toLocaleString()}</span>
+          <span className="text-3xl font-black text-emerald-400">${formatNumber(filteredData.reduce((a, b) => a + b.percepciones, 0))}</span>
         </div>
-        <div className="bg-gradient-to-br from-purple-900/50 to-indigo-900/50 p-6 rounded-xl border border-purple-500/30 flex flex-col justify-center items-center relative overflow-hidden">
+        <div className="bg-linear-to-br from-purple-900/50 to-indigo-900/50 p-6 rounded-xl border border-purple-500/30 flex flex-col justify-center items-center relative overflow-hidden">
           <span className="text-purple-200 text-sm font-medium mb-1 relative z-10">Nómina Total Neta</span>
-          <span className="text-4xl font-black text-white relative z-10">${GranTotal.toLocaleString()}</span>
+          <span className="text-4xl font-black text-white relative z-10">${formatNumber(GranTotal)}</span>
         </div>
       </div>
 
@@ -138,11 +139,11 @@ export default function ReporteNominaTable({ data, departamentos, sucursales }: 
                     <div className="text-sm text-slate-300">{r.sucursalNombre}</div>
                     <div className="text-xs text-slate-500">{r.departamentoNombre}</div>
                   </td>
-                  <td className="px-6 py-4 text-right text-slate-300">${r.salarioBase.toLocaleString()}</td>
-                  <td className="px-6 py-4 text-right text-emerald-400/90">+${r.percepciones.toLocaleString()}</td>
-                  <td className="px-6 py-4 text-right text-rose-400/90">-${r.isr.toLocaleString()}</td>
-                  <td className="px-6 py-4 text-right text-rose-400/90">-${r.deducciones.toLocaleString()}</td>
-                  <td className="px-6 py-4 text-right font-bold text-blue-400">${r.totalNeto.toLocaleString()}</td>
+                  <td className="px-6 py-4 text-right text-slate-300">${formatNumber(r.salarioBase)}</td>
+                  <td className="px-6 py-4 text-right text-emerald-400/90">+${formatNumber(r.percepciones)}</td>
+                  <td className="px-6 py-4 text-right text-rose-400/90">-${formatNumber(r.isr)}</td>
+                  <td className="px-6 py-4 text-right text-rose-400/90">-${formatNumber(r.deducciones)}</td>
+                  <td className="px-6 py-4 text-right font-bold text-blue-400">${formatNumber(r.totalNeto)}</td>
                 </tr>
               ))}
             </tbody>
