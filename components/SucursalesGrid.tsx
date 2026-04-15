@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from 'next/link';
-import { Search, Building2, MapPin, Hash } from "lucide-react";
+import { Search, Building2, MapPin, Hash, Edit } from "lucide-react";
 import DeleteEstructuraBtn from "@/components/DeleteEstructuraBtn";
 
 interface Sucursal {
@@ -57,6 +57,13 @@ export default function SucursalesGrid({ initialSucursales }: Props) {
                   <span className="text-xs font-mono text-slate-500 bg-slate-900 px-2 py-1 rounded border border-slate-700 flex items-center gap-1">
                     <Hash size={10} /> {suc.id}
                   </span>
+                  <Link 
+                    href={`/sucursales/${suc.id}`}
+                    className="p-1.5 bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 rounded transition-colors"
+                    title="Editar sucursal"
+                  >
+                    <Edit size={14} />
+                  </Link>
                   <DeleteEstructuraBtn id={suc.id} tipo="sucursal" />
                 </div>
               </div>

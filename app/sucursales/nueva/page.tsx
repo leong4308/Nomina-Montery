@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/db";
-import NuevaSucursalForm from "@/components/NuevaSucursalForm";
+import SucursalForm from "@/components/SucursalForm";
 
 export default async function NuevaSucursalPage() {
   const [ciudades, departamentos] = await Promise.all([
@@ -12,7 +12,7 @@ export default async function NuevaSucursalPage() {
 
   return (
     <div className="animate-fade-in-up">
-      <NuevaSucursalForm 
+      <SucursalForm 
         ciudades={ciudades.map(c => ({
           id: c.id,
           nombre: `${c.nombre} (${c.estado.nombre})`

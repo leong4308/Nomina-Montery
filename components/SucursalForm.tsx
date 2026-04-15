@@ -4,38 +4,57 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Save, Building, MapPin, Globe } from "lucide-react";
-import { crearSucursal } from "@/app/actions/sucursal";
+import { crearSucursal, editarSucursal } from "@/app/actions/sucursal";
 
 interface Props {
   ciudades: { id: number; nombre: string }[];
   departamentos: { id: number; nombre: string }[];
+  initialData?: {
+    id: number;
+    nombre: string;
+    direccion: string;
+    ciudadId: number;
+    departamentoId: number;
+    codigo_postal: number | null;
+  };
 }
 
-export default function NuevaSucursalForm({ ciudades, departamentos }: Props) {
+export default function SucursalForm({ ciudades, departamentos, initialData }: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const isEdit = !!initialData;
 
   async function handleSubmit(formData: FormData) {
     setLoading(true);
     setError(null);
-    const result = await crearSucursal(formData);
-    if (result.success) {
-      router.push("/sucursales");
-      router.refresh();
-    } else {
-      setError(result.error || "Error al guardar");
+    try {
+      const result = isEdit 
+        ? await editarSucursal(initialData.id, formData)
+        : await crearSucursal(formData);
+        
+      if (result.success) {
+        router.push("/sucursales");
+        router.refresh();
+      } else {
+        setError(result.error || "Error al guardar");
+        setLoading(false);
+      }
+    } catch (err) {
+      setError("Error de conexión");
       setLoading(false);
     }
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-8">
+    <div className="max-w-2xl mx-auto space-y-8 animate-fade-in-up">
       <div className="flex items-center gap-4 pb-4 border-b border-slate-800">
-        <Link href="/sucursales" className="p-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-400">
+        <Link href="/sucursales" className="p-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-400 transition-colors">
           <ArrowLeft size={20} />
         </Link>
-        <h1 className="text-3xl font-bold text-white">Nueva Sucursal</h1>
+        <h1 className="text-3xl font-bold text-white">
+          {isEdit ? `Editar Sucursal: ${initialData.nombre}` : "Nueva Sucursal"}
+        </h1>
       </div>
 
       <form action={handleSubmit} className="space-y-6 bg-slate-800/50 p-8 rounded-2xl border border-slate-700 shadow-xl">
@@ -54,6 +73,7 @@ export default function NuevaSucursalForm({ ciudades, departamentos }: Props) {
               required 
               name="nombre" 
               type="text" 
+              defaultValue={initialData?.nombre}
               placeholder="Ej. Sucursal Centro"
               className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
             />
@@ -67,6 +87,7 @@ export default function NuevaSucursalForm({ ciudades, departamentos }: Props) {
               required 
               name="direccion" 
               type="text" 
+              defaultValue={initialData?.direccion}
               placeholder="Calle, Número, Colonia..."
               className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
             />
@@ -79,6 +100,7 @@ export default function NuevaSucursalForm({ ciudades, departamentos }: Props) {
             <select 
               required 
               name="ciudadId"
+              defaultValue={initialData?.ciudadId}
               className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
             >
               <option value="">Selecciona una ubicación...</option>
@@ -95,6 +117,7 @@ export default function NuevaSucursalForm({ ciudades, departamentos }: Props) {
             <select 
               required 
               name="departamentoId"
+              defaultValue={initialData?.departamentoId}
               className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
             >
               <option value="">Selecciona un departamento...</option>
@@ -111,6 +134,7 @@ export default function NuevaSucursalForm({ ciudades, departamentos }: Props) {
             <input 
               name="codigo_postal" 
               type="number" 
+              defaultValue={initialData?.codigo_postal || ''}
               placeholder="Ej. 64000"
               className="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition-all"
             />
@@ -126,7 +150,7 @@ export default function NuevaSucursalForm({ ciudades, departamentos }: Props) {
             disabled={loading}
             className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white px-8 py-3 rounded-xl font-bold flex items-center gap-2 shadow-lg shadow-indigo-500/20"
           >
-            {loading ? "Guardando..." : <><Save size={18} /> Guardar Sucursal</>}
+            {loading ? "Guardando..." : <><Save size={18} /> {isEdit ? "Guardar Cambios" : "Guardar Sucursal"}</>}
           </button>
         </div>
       </form>
