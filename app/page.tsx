@@ -7,7 +7,7 @@ export default async function Home() {
   const employeeCount = await prisma.empleado.count();
 
   return (
-    <div className="max-w-6xl mx-auto space-y-10 animate-fade-in-up py-4">
+    <div className="max-w-7xl mx-auto space-y-10 animate-fade-in-up py-4">
       <header className="bg-slate-800/20 p-8 rounded-[2rem] border border-slate-700/50 shadow-xl relative overflow-hidden group">
         <div className="absolute top-0 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl -mr-20 -mt-20"></div>
         <div className="relative z-10">
