@@ -35,6 +35,7 @@ export default function ExportPDFButton({ data }: { data: ReporteData[] }) {
 
     doc.setFontSize(10);
     doc.setFont("helvetica", "normal");
+    doc.setTextColor(255, 255, 255);
     doc.text("SISTEMA INTEGRAL DE GESTIÓN DE NÓMINA - DETALLE COMPLETO", 15, 26);
 
     doc.setFontSize(9);
@@ -63,7 +64,7 @@ export default function ExportPDFButton({ data }: { data: ReporteData[] }) {
       ]),
       foot: [[
         { content: 'NOMINA TOTAL DISPERSADA:', colSpan: 8, styles: { halign: 'right', fontStyle: 'bold' } },
-        { content: `$${formatNumber(granTotal)} MXN`, styles: { halign: 'right', fontStyle: 'bold', fillColor: [241, 245, 249] } }
+        { content: `$${formatNumber(granTotal)} MXN`, styles: { halign: 'right', fontStyle: 'bold' } }
       ]],
       theme: "striped",
       styles: { fontSize: 8, cellPadding: 2 },
@@ -75,7 +76,7 @@ export default function ExportPDFButton({ data }: { data: ReporteData[] }) {
         7: { halign: "right" },
         8: { halign: "right" },
       },
-      footStyles: { textColor: [30, 41, 59], fontSize: 9 }
+      footStyles: { fillColor: [241, 245, 249], textColor: [30, 41, 59], fontSize: 9 }
     });
 
     // --- PIE DE PÁGINA ---
