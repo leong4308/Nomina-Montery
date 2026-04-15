@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import Link from 'next/link';
+import NavItem from '../components/NavItem';
 
 export const metadata: Metadata = {
   title: 'Nómina - Refaccionaria Monterrey',
@@ -17,13 +17,13 @@ export default function RootLayout({
       <body suppressHydrationWarning className="bg-[#0f172a] text-slate-200 min-h-screen font-sans selection:bg-cyan-500/30">
         <div className="flex h-screen overflow-hidden">
           {/* Sidebar */}
-          <aside className="w-64 bg-slate-900 border-r border-slate-800 flex flex-col transition-all">
-            <div className="p-6">
-              <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">
+          <aside className="w-64 bg-slate-950 border-r border-slate-800/60 flex flex-col transition-all shadow-2xl relative z-20">
+            <div className="p-8">
+              <h2 className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400 tracking-tighter">
                 NóminaRM
               </h2>
             </div>
-            <nav className="flex-1 px-4 space-y-2 mt-4">
+            <nav className="flex-1 px-4 space-y-1.5 mt-2">
               <NavItem href="/" icon="🏠" label="Inicio" />
               <NavItem href="/empleados" icon="👥" label="Empleados" />
               <NavItem href="/sucursales" icon="🏢" label="Sucursales" />
@@ -31,10 +31,16 @@ export default function RootLayout({
               <NavItem href="/reporte-nomina" icon="📄" label="Generar Nómina" />
               <NavItem href="/reportes" icon="📊" label="Reportes Especiales" />
             </nav>
+            <div className="p-6 border-t border-slate-800/50 mt-auto">
+              <div className="bg-slate-900/50 p-4 rounded-2xl border border-slate-800">
+                <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest mb-1">Usuario Activo</p>
+                <p className="text-xs text-white font-bold">Administrador</p>
+              </div>
+            </div>
           </aside>
           
           {/* Main Content */}
-          <main className="flex-1 overflow-y-auto bg-gradient-to-br from-[#0f172a] to-[#1e293b] p-8">
+          <main className="flex-1 overflow-y-auto bg-gradient-to-br from-[#0f172a] via-[#111827] to-[#0f172a] p-8">
             <div className="max-w-7xl mx-auto">
               {children}
             </div>
@@ -42,14 +48,5 @@ export default function RootLayout({
         </div>
       </body>
     </html>
-  );
-}
-
-function NavItem({ href, icon, label }: { href: string; icon: string; label: string }) {
-  return (
-    <Link href={href} className="flex items-center space-x-3 px-4 py-3 rounded-xl transition-all hover:bg-slate-800 hover:text-white text-slate-400 group">
-      <span className="text-xl group-hover:scale-110 transition-transform">{icon}</span>
-      <span className="font-medium">{label}</span>
-    </Link>
   );
 }
