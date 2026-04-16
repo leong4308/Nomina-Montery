@@ -129,32 +129,34 @@ export default function EmpleadoTable({ initialEmpleados, departamentos }: Props
                         {emp.activo ? "Activo" : "Inactivo"}
                       </span>
                     </td>
-                    <td className="px-6 py-4 text-right space-x-2">
-                      <Link 
-                        suppressHydrationWarning
-                        href={`/empleados/${emp.id}`} 
-                        className="p-2 text-slate-400 hover:bg-slate-500/10 rounded-lg transition-colors inline-block"
-                        title="Ver Detalle"
-                      >
-                        <Eye size={16} />
-                      </Link>
-                      <Link 
-                        suppressHydrationWarning
-                        href={`/empleados/${emp.id}/editar`} 
-                        className="p-2 text-blue-400 hover:bg-blue-500/10 rounded-lg transition-colors inline-block"
-                        title="Editar"
-                      >
-                        <Edit size={16} />
-                      </Link>
-                      <button 
-                        suppressHydrationWarning
-                        onClick={() => handleDelete(emp.id, `${emp.nombre} ${emp.apellidos}`)}
-                        disabled={isDeleting === emp.id}
-                        className="p-2 text-rose-400 hover:bg-rose-500/10 rounded-lg transition-colors disabled:opacity-50"
-                        title="Eliminar"
-                      >
-                        <Trash2 size={16} />
-                      </button>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center justify-end gap-2">
+                        <Link 
+                          suppressHydrationWarning
+                          href={`/empleados/${emp.id}`} 
+                          className="p-2 text-slate-400 hover:text-white hover:bg-slate-700 rounded-lg transition-all transform hover:scale-110"
+                          title="Ver Detalle"
+                        >
+                          <Eye size={18} />
+                        </Link>
+                        <Link 
+                          suppressHydrationWarning
+                          href={`/empleados/${emp.id}/editar`} 
+                          className="p-2 text-blue-400 hover:text-blue-300 hover:bg-blue-500/10 rounded-lg transition-all transform hover:scale-110"
+                          title="Editar"
+                        >
+                          <Edit size={18} />
+                        </Link>
+                        <button 
+                          suppressHydrationWarning
+                          onClick={() => handleDelete(emp.id, `${emp.nombre} ${emp.apellidos}`)}
+                          disabled={isDeleting === emp.id}
+                          className="p-2 text-rose-400 hover:text-rose-300 hover:bg-rose-500/10 rounded-lg transition-all transform hover:scale-110 disabled:opacity-50"
+                          title="Eliminar"
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))
