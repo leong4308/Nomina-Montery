@@ -5,6 +5,11 @@ import NavItem from '../components/NavItem';
 export const metadata: Metadata = {
   title: 'Nómina - Refaccionaria Monterrey',
   description: 'Sistema integral de nóminas MVT adaptado a React',
+  other: {
+    // Prevents Dark Reader browser extension from injecting attributes into SVG
+    // elements (e.g. data-darkreader-inline-stroke), which causes React hydration mismatches.
+    'darkreader-lock': '',
+  },
 };
 
 export default function RootLayout({
@@ -13,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="es" className="dark" suppressHydrationWarning>
+    <html lang="es" className="dark" suppressHydrationWarning data-darkreader-ignore>
       <body suppressHydrationWarning className="bg-[#0f172a] text-slate-200 min-h-screen font-sans selection:bg-cyan-500/30">
         <div className="flex h-screen overflow-hidden">
           {/* Sidebar */}

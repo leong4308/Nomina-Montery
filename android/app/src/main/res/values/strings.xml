@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Oracle Nomina</string>
+    <string name="title_activity_main">Oracle Nomina</string>
+    <string name="package_name">com.oracle.nomina</string>
+    <string name="custom_url_scheme">com.oracle.nomina</string>
+</resources>
